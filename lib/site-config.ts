@@ -50,16 +50,17 @@ export const siteConfig = {
 
   portrait: {
     /**
-     * Harrison's approved professional photograph: a 4:5 crop (head to clasped hands) of the
-     * supplied 1192×1319 studio portrait on a navy backdrop. Cropped inside the image's own drawn
-     * gold border; no retouching, colour or shape changes; metadata stripped.
+     * Harrison's approved professional photograph: a 4:5 crop (head to the chair) of the seated
+     * studio portrait on a soft painted backdrop. Built from two supplied copies of the same photo,
+     * aligned exactly: the sharper 1024px circle-cropped copy for the centre and the full-frame
+     * 400px copy for the corners. No retouching, colour or shape changes; metadata stripped.
      * When replacing the photo, use a NEW filename: the image optimizer and CDNs cache by URL.
      * Set `src` to null to fall back to the monogram frame.
      */
-    src: '/images/harrison-studio-navy.jpg' as string | null,
+    src: '/images/harrison-studio-classic.jpg' as string | null,
     width: 720,
     height: 900,
-    alt: 'Harrison seated in a light blue suit and navy tie, in a studio portrait against a navy backdrop',
+    alt: 'Harrison seated in a light blue suit and navy tie, in a studio portrait against a soft painted backdrop',
   },
 
   about: {
