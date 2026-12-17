@@ -19,7 +19,7 @@ npm run dev                  # http://localhost:3000
 | `npm run lint` | ESLint (Next core-web-vitals + TypeScript rules) |
 | `npm run build` / `npm start` | Production build / serve |
 | `npm run check` | typecheck + lint + build |
-| `npm run generate:globe` | Regenerate `public/models/network-globe.glb` |
+| `npm run generate:globe` | Regenerate `public/models/network-globe.glb` (dot-map globe from Natural Earth data via `world-atlas`; meshopt-compressed; takes about 2 minutes) |
 
 ## Content you need to supply
 
@@ -27,7 +27,7 @@ All business content lives in **`lib/site-config.ts`**. Fields left as `null` ar
 
 - **Portrait:** add the photo to `public/images/` (portrait orientation, about 4:5, at least 1200px tall) and set `portrait.src`, e.g. `'/images/harrison.jpg'`. Until then a monogram frame is shown.
 - **About:** `about.background`, `about.languages`, `about.sectors`.
-- **Media for MaskedHeading:** the "Harrison" and "Singapore" headings use generated abstract textures (`public/textures/*.webp`). Replace them with authentic imagery if you have it.
+- **Media for MaskedHeading:** the "Harrison" and "Singapore" headings use a generated abstract gold texture (`public/textures/gold-silk.webp`). Replace them with authentic imagery if you have it.
 
 ## Project structure
 
