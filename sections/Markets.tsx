@@ -6,18 +6,17 @@ import { siteConfig } from '@/lib/site-config';
 export function Markets() {
   const { primary, planned } = siteConfig.markets;
   return (
-    <section id="markets" aria-labelledby="markets-title" className="relative overflow-hidden bg-navy-950 py-24 text-ivory-50 sm:py-32">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(45%_50%_at_75%_50%,rgba(166,163,184,0.16),transparent_70%)]" />
+    <section id="markets" aria-labelledby="markets-title" className="relative overflow-hidden bg-obsidian-950 py-24 text-ivory-50 sm:py-32">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(45%_50%_at_75%_50%,rgba(201,162,75,0.16),transparent_70%)]" />
       <div className="container-x relative grid items-center gap-16 lg:grid-cols-[1.05fr_0.95fr]">
         <div>
           <SectionHeading
             id="markets-title"
-            tone="dark"
             eyebrow="Markets We Serve"
             title="Based in Singapore. Looking ahead to the region."
           />
 
-          <div className="mt-12 rounded-2xl border border-gold-500/35 bg-navy-900/60 p-7 sm:p-8" data-reveal>
+          <div className="mt-12 rounded-2xl border border-gold-500/35 bg-obsidian-900/60 p-7 sm:p-8" data-reveal>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="eyebrow text-gold-400">Primary market</p>
               <span className="inline-flex items-center gap-2 rounded-full border border-gold-500/50 bg-gold-500/10 px-3 py-1 text-xs font-semibold text-gold-300">
@@ -30,9 +29,9 @@ export function Markets() {
               text={primary.name}
               src="/textures/gold-silk.webp"
               textScale={0.165}
-              solidColor="#e6d0a0"
+              solidColor="#f1d58a"
               outlineColor="rgba(230,208,160,0.45)"
-              fallbackGradient="linear-gradient(120deg,#c9a45c,#f4e9cf 45%,#b8a9d9)"
+              fallbackGradient="linear-gradient(120deg,#c9a24b,#f1d58a 45%,#8a6a2c)"
               className="mt-3"
             />
             <p className="mt-3 text-sm leading-relaxed text-mist sm:text-base">

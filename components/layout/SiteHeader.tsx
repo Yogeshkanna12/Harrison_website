@@ -82,7 +82,7 @@ export function SiteHeader() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-500 ${
         solid
-          ? 'bg-navy-950/85 shadow-[0_1px_0_rgba(201,164,92,0.18)] backdrop-blur-xl'
+          ? 'bg-obsidian-950/85 shadow-[0_1px_0_rgba(201,162,75,0.18)] backdrop-blur-xl'
           : 'bg-transparent'
       }`}
     >
@@ -151,7 +151,7 @@ export function SiteHeader() {
         id="mobile-menu"
         ref={menuRef}
         hidden={!open}
-        className="h-[calc(100dvh-var(--header-h))] overflow-y-auto border-t border-gold-500/15 bg-navy-950/95 backdrop-blur-xl lg:hidden"
+        className="h-[calc(100dvh-var(--header-h))] overflow-y-auto border-t border-gold-500/15 bg-obsidian-950/95 backdrop-blur-xl lg:hidden"
       >
         <ul className="container-x flex flex-col gap-1 py-8">
           {navItems.map(item => (

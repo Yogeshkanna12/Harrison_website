@@ -27,10 +27,12 @@ globalThis.FileReader ??= class {
   }
 };
 
-const NAVY = 0x0b1a33;
-const LAVENDER = 0xb8a9d9;
-const GOLD = 0xc9a45c;
-const OFFWHITE = 0xf4f1ea;
+// Obsidian + Warm Gold palette.
+const OBSIDIAN = 0x161412;
+const BRONZE = 0x8a6a2c;
+const GOLD = 0xc9a24b;
+const HIGHLIGHT = 0xf1d58a;
+const OFFWHITE = 0xf4efe6;
 const R = 1;
 
 const toVec = (latDeg, lonDeg, r = R) => {
@@ -44,16 +46,16 @@ const globe = new THREE.Group();
 globe.name = 'NetworkGlobe';
 scene.add(globe);
 
-// Core sphere — deep navy, slightly glossy.
+// Core sphere — obsidian, slightly glossy.
 const core = new THREE.Mesh(
   new THREE.SphereGeometry(R * 0.985, 48, 32),
-  new THREE.MeshStandardMaterial({ color: NAVY, roughness: 0.45, metalness: 0.2, emissive: 0x0d1b36, emissiveIntensity: 0.6 })
+  new THREE.MeshStandardMaterial({ color: OBSIDIAN, roughness: 0.45, metalness: 0.2, emissive: 0x0f0d0b, emissiveIntensity: 0.6 })
 );
 core.name = 'Core';
 globe.add(core);
 
-// Graticule — thin lavender tubes (lines render 1px in WebGL, tubes keep weight).
-const gratMat = new THREE.MeshStandardMaterial({ color: LAVENDER, emissive: LAVENDER, emissiveIntensity: 0.35, roughness: 0.6, transparent: true, opacity: 0.35 });
+// Graticule — thin bronze tubes (lines render 1px in WebGL, tubes keep weight).
+const gratMat = new THREE.MeshStandardMaterial({ color: BRONZE, emissive: BRONZE, emissiveIntensity: 0.35, roughness: 0.6, transparent: true, opacity: 0.35 });
 const ring = (points, radius = 0.0028) =>
   new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points, true), 72, radius, 3, true), gratMat);
 for (let lat = -60; lat <= 60; lat += 30) {
@@ -111,7 +113,7 @@ for (const [name, lat, lon] of [['Malaysia (planned)', 3.14, 101.69], ['Indonesi
 // Abstract international nodes (deterministic pseudo-random — not real offices or clients).
 let seed = 7;
 const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-const arcMat = new THREE.MeshStandardMaterial({ color: LAVENDER, emissive: LAVENDER, emissiveIntensity: 0.9, roughness: 0.4, transparent: true, opacity: 0.85 });
+const arcMat = new THREE.MeshStandardMaterial({ color: HIGHLIGHT, emissive: HIGHLIGHT, emissiveIntensity: 0.9, roughness: 0.4, transparent: true, opacity: 0.85 });
 for (let i = 0; i < 14; i++) {
   const lat = -45 + rand() * 105;
   const lon = rand() * 360 - 180;

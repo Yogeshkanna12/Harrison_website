@@ -97,7 +97,7 @@ export async function POST(request: Request) {
     ['Service', serviceLabel],
   ];
   const text = `${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\nMessage:\n${input.message}`;
-  const html = `<h2 style="font-family:Georgia,serif;color:#0b1a33">New consultation enquiry</h2>
+  const html = `<h2 style="font-family:Georgia,serif;color:#161412">New consultation enquiry</h2>
 <table cellpadding="6" style="font-family:Arial,sans-serif;font-size:14px;border-collapse:collapse">
 ${rows.map(([k, v]) => `<tr><th align="left" style="color:#8a6a2c">${k}</th><td>${escapeHtml(v)}</td></tr>`).join('\n')}
 </table>

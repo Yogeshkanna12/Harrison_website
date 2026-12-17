@@ -20,6 +20,9 @@ type Status =
 
 const empty: ContactInput = { name: '', email: '', company: '', service: '', message: '' };
 
+/** Chevron for the native select (inline style: Tailwind does not generate this data-URI class). */
+const SELECT_CHEVRON = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23c9a24b' stroke-width='1.5'/%3E%3C/svg%3E")`;
+
 export function ContactForm({ fallbackEmail }: { fallbackEmail: string | null }) {
   const uid = useId();
   const [values, setValues] = useState<ContactInput>(empty);
@@ -104,18 +107,18 @@ export function ContactForm({ fallbackEmail }: { fallbackEmail: string | null })
         ref={successRef}
         tabIndex={-1}
         role="status"
-        className="rounded-2xl border border-gold-500/40 bg-ivory-50 p-8 text-center shadow-[0_30px_60px_-35px_rgba(11,26,51,0.45)] sm:p-12"
+        className="rounded-2xl border border-gold-500/40 bg-obsidian-950 p-8 text-center shadow-[0_30px_60px_-35px_rgba(0,0,0,0.8)] sm:p-12"
       >
-        <span className="mx-auto grid size-14 place-items-center rounded-full border border-gold-500 text-gold-700">
+        <span className="mx-auto grid size-14 place-items-center rounded-full border border-gold-500 text-gold-400">
           <svg viewBox="0 0 24 24" className="size-6" aria-hidden="true">
             <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </span>
-        <h3 className="mt-6 font-display text-3xl font-semibold text-navy-900">Thank you — your enquiry was sent.</h3>
-        <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-slate-ink">
+        <h3 className="mt-6 font-display text-3xl font-semibold text-ivory-50">Thank you — your enquiry was sent.</h3>
+        <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-mist">
           Harrison will review your requirements and reply by email to discuss next steps.
         </p>
-        <Button type="button" variant="ghost-dark" className="mt-8" onClick={() => setStatus({ kind: 'idle' })}>
+        <Button type="button" variant="ghost-light" className="mt-8" onClick={() => setStatus({ kind: 'idle' })}>
           Send another enquiry
         </Button>
       </div>
@@ -128,15 +131,15 @@ export function ContactForm({ fallbackEmail }: { fallbackEmail: string | null })
   const invalid = (k: keyof ContactInput) => !!(touched[k] && errors[k]);
 
   const inputClass = (k: keyof ContactInput) =>
-    `mt-2 block w-full rounded-xl border bg-ivory-50 px-4 py-3 text-base text-navy-900 placeholder:text-slate-ink/60 transition-[border-color,box-shadow] duration-300 focus:outline-none focus:ring-4 ${
+    `mt-2 block w-full rounded-xl border bg-obsidian-950 px-4 py-3 text-base text-ivory-50 placeholder:text-mist/60 transition-[border-color,box-shadow] duration-300 focus:outline-none focus:ring-4 ${
       invalid(k)
         ? 'border-red-700 focus:border-red-700 focus:ring-red-700/15'
-        : 'border-navy-900/15 hover:border-navy-900/30 focus:border-gold-500 focus:ring-gold-500/20'
+        : 'border-ivory-50/15 hover:border-ivory-50/30 focus:border-gold-500 focus:ring-gold-500/20'
     }`;
 
   const errorText = (k: keyof ContactInput) =>
     invalid(k) ? (
-      <p id={`${fieldId(k)}-error`} className="mt-2 text-sm text-red-800">
+      <p id={`${fieldId(k)}-error`} className="mt-2 text-sm text-red-300">
         {errors[k]}
       </p>
     ) : null;
@@ -146,9 +149,9 @@ export function ContactForm({ fallbackEmail }: { fallbackEmail: string | null })
       noValidate
       onSubmit={onSubmit}
       aria-describedby={`${uid}-required`}
-      className="rounded-2xl border border-navy-900/10 bg-ivory-50 p-6 shadow-[0_30px_60px_-35px_rgba(11,26,51,0.45)] sm:p-10"
+      className="rounded-2xl border border-ivory-50/10 bg-obsidian-950 p-6 shadow-[0_30px_60px_-35px_rgba(0,0,0,0.8)] sm:p-10"
     >
-      <p id={`${uid}-required`} className="text-sm text-slate-ink">
+      <p id={`${uid}-required`} className="text-sm text-mist">
         All fields are required.
       </p>
 
@@ -157,7 +160,7 @@ export function ContactForm({ fallbackEmail }: { fallbackEmail: string | null })
           ref={summaryRef}
           tabIndex={-1}
           role="alert"
-          className="mt-5 rounded-xl border border-red-800/30 bg-red-50 p-4 text-sm text-red-900"
+          className="mt-5 rounded-xl border border-red-400/30 bg-red-950/40 p-4 text-sm text-red-200"
         >
           <p className="font-semibold">{status.notConfigured ? 'Online enquiries are not available yet.' : 'Your message was not sent.'}</p>
           <p className="mt-1">{status.message}</p>
@@ -175,7 +178,7 @@ export function ContactForm({ fallbackEmail }: { fallbackEmail: string | null })
 
       <div className="mt-6 grid gap-6 sm:grid-cols-2">
         <div>
-          <label htmlFor={fieldId('name')} className="text-sm font-semibold text-navy-900">
+          <label htmlFor={fieldId('name')} className="text-sm font-semibold text-ivory-50">
             Full name
           </label>
           <input
@@ -194,7 +197,7 @@ export function ContactForm({ fallbackEmail }: { fallbackEmail: string | null })
           {errorText('name')}
         </div>
         <div>
-          <label htmlFor={fieldId('email')} className="text-sm font-semibold text-navy-900">
+          <label htmlFor={fieldId('email')} className="text-sm font-semibold text-ivory-50">
             Business email
           </label>
           <input
@@ -215,7 +218,7 @@ export function ContactForm({ fallbackEmail }: { fallbackEmail: string | null })
           {errorText('email')}
         </div>
         <div>
-          <label htmlFor={fieldId('company')} className="text-sm font-semibold text-navy-900">
+          <label htmlFor={fieldId('company')} className="text-sm font-semibold text-ivory-50">
             Company name
           </label>
           <input
@@ -234,7 +237,7 @@ export function ContactForm({ fallbackEmail }: { fallbackEmail: string | null })
           {errorText('company')}
         </div>
         <div>
-          <label htmlFor={fieldId('service')} className="text-sm font-semibold text-navy-900">
+          <label htmlFor={fieldId('service')} className="text-sm font-semibold text-ivory-50">
             Service of interest
           </label>
           <select
@@ -246,7 +249,8 @@ export function ContactForm({ fallbackEmail }: { fallbackEmail: string | null })
             onBlur={() => blur('service')}
             aria-invalid={invalid('service')}
             aria-describedby={describe('service')}
-            className={`${inputClass('service')} appearance-none bg-[url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%230b1a33' stroke-width='1.5'/%3E%3C/svg%3E")] bg-[length:1rem] bg-[right_1rem_center] bg-no-repeat pr-10`}
+            className={`${inputClass('service')} appearance-none bg-[length:1rem] bg-[right_1rem_center] bg-no-repeat pr-10`}
+            style={{ backgroundImage: SELECT_CHEVRON }}
           >
             <option value="" disabled>
               Select a service…
@@ -260,10 +264,10 @@ export function ContactForm({ fallbackEmail }: { fallbackEmail: string | null })
           {errorText('service')}
         </div>
         <div className="sm:col-span-2">
-          <label htmlFor={fieldId('message')} className="text-sm font-semibold text-navy-900">
+          <label htmlFor={fieldId('message')} className="text-sm font-semibold text-ivory-50">
             Your requirements
           </label>
-          <p id={`${fieldId('message')}-hint`} className="mt-1 text-sm text-slate-ink">
+          <p id={`${fieldId('message')}-hint`} className="mt-1 text-sm text-mist">
             Your goals in Singapore, relevant events or dates, and the kind of contacts you hope to meet.
           </p>
           <textarea
@@ -290,10 +294,10 @@ export function ContactForm({ fallbackEmail }: { fallbackEmail: string | null })
       </div>
 
       <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs leading-relaxed text-slate-ink sm:max-w-xs">
+        <p className="text-xs leading-relaxed text-mist sm:max-w-xs">
           Your details are used only to respond to this enquiry and are never shared without your permission.
         </p>
-        <Button type="submit" variant="navy" disabled={submitting} aria-disabled={submitting} className="sm:min-w-52">
+        <Button type="submit" variant="gold" disabled={submitting} aria-disabled={submitting} className="sm:min-w-52">
           {submitting ? (
             <>
               <svg viewBox="0 0 24 24" className="size-4 animate-spin" aria-hidden="true">

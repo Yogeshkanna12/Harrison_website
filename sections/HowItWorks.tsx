@@ -3,7 +3,7 @@ import { engagementNotes, processSteps } from '@/lib/site-config';
 
 export function HowItWorks() {
   return (
-    <section id="how-it-works" aria-labelledby="how-title" className="relative bg-ivory-50 py-24 sm:py-32">
+    <section id="how-it-works" aria-labelledby="how-title" className="relative bg-obsidian-900 py-24 sm:py-32">
       <div className="container-x">
         <SectionHeading
           id="how-title"
@@ -11,7 +11,7 @@ export function HowItWorks() {
           align="center"
           title={
             <>
-              A clear, four-step <span className="italic text-gold-700">engagement.</span>
+              A clear, four-step <span className="italic text-gold-400">engagement.</span>
             </>
           }
           intro="Structured from the first conversation to the final report — so you always know what is in scope and what happened on your behalf."
@@ -30,13 +30,13 @@ export function HowItWorks() {
               data-reveal
               style={{ ['--reveal-delay' as string]: `${i * 110}ms` }}
             >
-              <span className="relative z-10 grid size-[3.2rem] place-items-center rounded-full border border-gold-500 bg-ivory-50 font-display text-xl font-semibold text-navy-900 shadow-[0_0_0_6px_#fbf9f5]">
+              <span className="relative z-10 grid size-[3.2rem] place-items-center rounded-full border border-gold-500 bg-obsidian-900 font-display text-xl font-semibold text-ivory-50 shadow-[0_0_0_6px_#161412]">
                 {i + 1}
               </span>
               <div>
-                <p className="eyebrow text-[0.65rem] text-gold-700">Step {i + 1}</p>
-                <h3 className="mt-2 font-display text-2xl font-semibold leading-tight text-navy-900">{step.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-slate-ink lg:mx-auto lg:max-w-[16rem]">{step.body}</p>
+                <p className="eyebrow text-[0.65rem] text-gold-400">Step {i + 1}</p>
+                <h3 className="mt-2 font-display text-2xl font-semibold leading-tight text-ivory-50">{step.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-mist lg:mx-auto lg:max-w-[16rem]">{step.body}</p>
               </div>
             </li>
           ))}
@@ -44,16 +44,16 @@ export function HowItWorks() {
 
         <aside
           aria-labelledby="terms-title"
-          className="mx-auto mt-24 max-w-5xl rounded-2xl border border-navy-900/10 bg-ivory-100 p-8 sm:p-10"
+          className="mx-auto mt-24 max-w-5xl rounded-2xl border border-ivory-50/10 bg-obsidian-950 p-8 sm:p-10"
           data-reveal
         >
-          <h3 id="terms-title" className="font-display text-2xl font-semibold text-navy-900">
+          <h3 id="terms-title" className="font-display text-2xl font-semibold text-ivory-50">
             Engagement terms at a glance
           </h3>
           <ul className="mt-6 grid gap-4 sm:grid-cols-2">
             {engagementNotes.map(note => (
-              <li key={note} className="flex gap-3 text-sm leading-relaxed text-slate-ink">
-                <svg viewBox="0 0 16 16" aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-gold-700">
+              <li key={note} className="flex gap-3 text-sm leading-relaxed text-mist">
+                <svg viewBox="0 0 16 16" aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-gold-400">
                   <path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
                 {note}

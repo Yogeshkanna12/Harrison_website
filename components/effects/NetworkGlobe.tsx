@@ -33,22 +33,22 @@ function GlobeFallback({ label }: { label?: string }) {
       <svg viewBox="0 0 200 200" className="h-[78%] w-[78%]" aria-hidden="true">
         <defs>
           <radialGradient id="gf-core" cx="40%" cy="35%" r="70%">
-            <stop offset="0%" stopColor="#1d3463" />
-            <stop offset="100%" stopColor="#0b1a33" />
+            <stop offset="0%" stopColor="#1f1c19" />
+            <stop offset="100%" stopColor="#161412" />
           </radialGradient>
         </defs>
-        <circle cx="100" cy="100" r="78" fill="url(#gf-core)" stroke="#b8a9d9" strokeOpacity="0.35" />
+        <circle cx="100" cy="100" r="78" fill="url(#gf-core)" stroke="#c9a24b" strokeOpacity="0.35" />
         {[-50, -25, 0, 25, 50].map(y => (
-          <ellipse key={y} cx="100" cy={100 + y} rx={Math.sqrt(78 * 78 - y * y)} ry={6} fill="none" stroke="#b8a9d9" strokeOpacity="0.22" />
+          <ellipse key={y} cx="100" cy={100 + y} rx={Math.sqrt(78 * 78 - y * y)} ry={6} fill="none" stroke="#c9a24b" strokeOpacity="0.22" />
         ))}
         {[20, 45, 70].map(rx => (
-          <ellipse key={rx} cx="100" cy="100" rx={rx} ry="78" fill="none" stroke="#b8a9d9" strokeOpacity="0.22" />
+          <ellipse key={rx} cx="100" cy="100" rx={rx} ry="78" fill="none" stroke="#c9a24b" strokeOpacity="0.22" />
         ))}
-        <ellipse cx="100" cy="100" rx="98" ry="30" fill="none" stroke="#c9a45c" strokeOpacity="0.5" transform="rotate(-18 100 100)" />
-        <circle cx="112" cy="112" r="5" fill="#c9a45c" />
-        <circle cx="112" cy="112" r="10" fill="none" stroke="#c9a45c" strokeOpacity="0.8" />
-        <circle cx="104" cy="98" r="3.2" fill="none" stroke="#f4f1ea" strokeOpacity="0.7" />
-        <circle cx="122" cy="128" r="3.2" fill="none" stroke="#f4f1ea" strokeOpacity="0.7" />
+        <ellipse cx="100" cy="100" rx="98" ry="30" fill="none" stroke="#c9a24b" strokeOpacity="0.5" transform="rotate(-18 100 100)" />
+        <circle cx="112" cy="112" r="5" fill="#c9a24b" />
+        <circle cx="112" cy="112" r="10" fill="none" stroke="#c9a24b" strokeOpacity="0.8" />
+        <circle cx="104" cy="98" r="3.2" fill="none" stroke="#f4efe6" strokeOpacity="0.7" />
+        <circle cx="122" cy="128" r="3.2" fill="none" stroke="#f4efe6" strokeOpacity="0.7" />
       </svg>
       {label && <p className="absolute bottom-3 text-xs tracking-wide text-mist">{label}</p>}
     </div>
@@ -104,7 +104,7 @@ export function NetworkGlobe() {
         role="img"
         aria-label="Abstract 3D globe: Singapore highlighted in gold as the primary market, with outline markers for Malaysia and Indonesia as planned expansion markets."
       >
-        <div aria-hidden="true" className="absolute inset-[8%] rounded-full bg-[radial-gradient(circle,rgba(184,169,217,0.18),transparent_65%)] blur-2xl" />
+        <div aria-hidden="true" className="absolute inset-[8%] rounded-full bg-[radial-gradient(circle,rgba(201,162,75,0.18),transparent_65%)] blur-2xl" />
         {(!loaded || !canRender) && (
           <GlobeFallback label={!unsupported && !failed && near ? 'Loading 3D view…' : undefined} />
         )}

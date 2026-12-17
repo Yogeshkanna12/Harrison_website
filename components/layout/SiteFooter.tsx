@@ -2,7 +2,7 @@ import { navItems, siteConfig } from '@/lib/site-config';
 
 export function SiteFooter() {
   return (
-    <footer className="relative bg-navy-950 text-mist">
+    <footer className="relative bg-obsidian-950 text-mist">
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold-500/40 to-transparent" />
       <div className="container-x grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>

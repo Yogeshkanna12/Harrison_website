@@ -54,7 +54,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0b1a33',
+  themeColor: '#0a0a0a',
   colorScheme: 'light',
 };
 
@@ -77,7 +77,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       <body className="min-h-dvh">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-ivory-50 focus:px-4 focus:py-2 focus:text-navy-900 focus:shadow-lg"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-gold-500 focus:px-4 focus:py-2 focus:text-obsidian-950 focus:shadow-lg"
         >
           Skip to main content
         </a>

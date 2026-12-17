@@ -17,13 +17,13 @@ export function Hero() {
     <section
       id="home"
       aria-labelledby="hero-title"
-      className="relative isolate overflow-hidden bg-navy-950 text-ivory-50"
+      className="relative isolate overflow-hidden bg-obsidian-950 text-ivory-50"
     >
       <HeroPlasma />
       {/* Contrast scrim: keeps the headline crisp over the animated background. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(5,13,28,0.92)_0%,rgba(5,13,28,0.72)_42%,rgba(5,13,28,0.15)_80%),linear-gradient(180deg,rgba(5,13,28,0.55)_0%,transparent_22%,transparent_70%,rgba(5,13,28,0.9)_100%)] max-lg:bg-[linear-gradient(180deg,rgba(5,13,28,0.7)_0%,rgba(5,13,28,0.78)_45%,rgba(5,13,28,0.95)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(10,10,10,0.92)_0%,rgba(10,10,10,0.72)_42%,rgba(10,10,10,0.15)_80%),linear-gradient(180deg,rgba(10,10,10,0.55)_0%,transparent_22%,transparent_70%,rgba(10,10,10,0.9)_100%)] max-lg:bg-[linear-gradient(180deg,rgba(10,10,10,0.7)_0%,rgba(10,10,10,0.78)_45%,rgba(10,10,10,0.95)_100%)]"
       />
       <HeroGlowCursor />
 
@@ -89,7 +89,7 @@ export function Hero() {
       </div>
 
       {/* Concise services introduction */}
-      <div className="relative z-10 border-t border-ivory-50/10 bg-navy-950/40 backdrop-blur-sm">
+      <div className="relative z-10 border-t border-ivory-50/10 bg-obsidian-950/40 backdrop-blur-sm">
         <div className="container-x flex flex-col gap-3 py-5 text-sm text-mist md:flex-row md:items-center md:justify-between">
           <p className="eyebrow text-ivory-50/70">What I do</p>
           <ul className="flex flex-wrap gap-x-5 gap-y-2">

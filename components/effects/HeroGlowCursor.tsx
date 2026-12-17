@@ -23,8 +23,8 @@ export function HeroGlowCursor() {
     <GlowCursor
       aria-hidden="true"
       className="pointer-events-none! absolute! inset-0"
-      color="#B8A9D9"
-      secondaryColor="#D6C9EA"
+      color="#C9A24B"
+      secondaryColor="#F1D58A"
       intensity={0.85}
       trailWidth={2}
       linger={0.9}

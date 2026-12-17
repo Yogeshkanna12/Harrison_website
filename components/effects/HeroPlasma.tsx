@@ -22,13 +22,13 @@ export function HeroPlasma() {
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(60% 55% at 78% 40%, rgba(166,163,184,0.28), transparent 70%), radial-gradient(45% 45% at 60% 85%, rgba(184,169,217,0.16), transparent 70%), linear-gradient(180deg, #071226 0%, #0b1a33 100%)',
+            'radial-gradient(60% 55% at 78% 40%, rgba(201,162,75,0.28), transparent 70%), radial-gradient(45% 45% at 60% 85%, rgba(201,162,75,0.16), transparent 70%), linear-gradient(180deg, #0a0a0a 0%, #161412 100%)',
         }}
       />
       {support?.webgl2 && (
         <Plasma
           className="absolute! inset-0"
-          color="#a6a3b8"
+          color="#b8975a"
           speed={0.7}
           direction="forward"
           scale={1}
