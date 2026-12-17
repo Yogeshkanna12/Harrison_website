@@ -50,16 +50,16 @@ export const siteConfig = {
 
   portrait: {
     /**
-     * Harrison's approved professional photograph: a 4:5 crop of the supplied studio portrait
-     * (no retouching, colour or shape changes; metadata stripped). The supplied file was
-     * 1024×1024 and already circle-cropped, so this crop is 422×527 px. A larger, uncropped
-     * original would look sharper on high-density screens: replace the file and update the size here.
+     * Harrison's approved professional photograph: a 4:5 crop (head to clasped hands) of the
+     * supplied 1192×1319 studio portrait on a navy backdrop. Cropped inside the image's own drawn
+     * gold border; no retouching, colour or shape changes; metadata stripped.
+     * When replacing the photo, use a NEW filename: the image optimizer and CDNs cache by URL.
      * Set `src` to null to fall back to the monogram frame.
      */
-    src: '/images/harrison.jpg' as string | null,
-    width: 422,
-    height: 527,
-    alt: 'Harrison in a light grey suit and navy tie, smiling, in a studio portrait',
+    src: '/images/harrison-studio-navy.jpg' as string | null,
+    width: 720,
+    height: 900,
+    alt: 'Harrison seated in a light blue suit and navy tie, in a studio portrait against a navy backdrop',
   },
 
   about: {
