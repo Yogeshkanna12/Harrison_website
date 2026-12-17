@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Brand tokens — deep navy, off-white, subtle gold.
+   Lavender/purple are supporting accents (Plasma & GlowCursor only).
+   ------------------------------------------------------------------ */
+@theme {
+  --color-navy-950: #050d1c;
+  --color-navy-900: #0b1a33;
+  --color-navy-800: #12254a;
+  --color-navy-700: #1d3463;
+  --color-navy-600: #2d4a82;
+
+  --color-ivory-50: #fbf9f5;
+  --color-ivory-100: #f6f3ec;
+  --color-ivory-200: #ece6da;
+  --color-ivory-300: #ddd4c3;
+
+  --color-gold-300: #e6d0a0;
+  --color-gold-400: #d8b878;
+  --color-gold-500: #c9a45c;
+  --color-gold-700: #8a6a2c; /* AA text on ivory */
+
+  --color-lavender-300: #d6c9ea;
+  --color-lavender-400: #b8a9d9;
+  --color-lavender-500: #a6a3b8;
+
+  --color-slate-ink: #43506a; /* AA body text on ivory */
+  --color-mist: #b9c3d6; /* AA body text on navy */
+
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  color-scheme: light;
+  --header-h: 4.5rem;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background: var(--color-ivory-100);
+  color: var(--color-navy-900);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-gold-300);
+  color: var(--color-navy-900);
+}
+
+/* Visible, on-brand focus ring everywhere. */
+:focus-visible {
+  outline: 2px solid var(--color-gold-500);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ------------------------------------------------------------------
+   Shared primitives
+   ------------------------------------------------------------------ */
+@utility container-x {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+@utility gold-rule {
+  display: inline-block;
+  height: 1px;
+  width: 2.5rem;
+  background: linear-gradient(90deg, var(--color-gold-500), transparent);
+}
+
+/* Reveal-on-scroll (progressively enhanced; content is visible without JS). */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 0.9s var(--ease-premium),
+    transform 0.9s var(--ease-premium);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* MaskedHeading integration — if the fill media fails to load, the glyphs still
+   render with a brand gradient instead of becoming invisible. */
+.brand-heading .masked-heading__media {
+  background: var(--mh-fallback, linear-gradient(120deg, #0b1a33, #41376e 45%, #8a6a32));
+}
+/* Before hydration / without JS: show the real heading text in a solid colour. */
+.brand-heading:not(.is-ready) .masked-heading__measure {
+  color: inherit;
+}
+.brand-heading:not(.is-ready) .masked-heading__reveal,
+.brand-heading:not(.is-ready) .masked-heading__outline {
+  visibility: hidden;
+}

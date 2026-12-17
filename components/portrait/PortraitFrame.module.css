@@ -1,0 +1,186 @@
+/* Layered 3D portrait frame — CSS 3D transforms only. */
+
+.root {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  perspective: 1400px;
+  perspective-origin: 50% 40%;
+}
+
+.hero {
+  max-width: 23.5rem;
+}
+
+.about {
+  max-width: 26rem;
+}
+
+.stage {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  transform-style: preserve-3d;
+  /* Static, gently angled pose for touch & reduced motion. */
+  transform: rotateX(2deg) rotateY(-5deg);
+  transition: transform 0.8s var(--ease-premium);
+}
+
+.root[data-interactive] .stage {
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: none;
+  will-change: transform;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  border-radius: 1.25rem;
+  transform-style: preserve-3d;
+}
+
+.glow {
+  inset: -12%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(184, 169, 217, 0.42), rgba(184, 169, 217, 0.08) 60%, transparent);
+  filter: blur(28px);
+  transform: translateZ(-120px);
+}
+
+.about .glow {
+  background: radial-gradient(closest-side, rgba(184, 169, 217, 0.45), rgba(201, 164, 92, 0.12) 60%, transparent);
+}
+
+.backPlate {
+  background: linear-gradient(150deg, #1d3463, #0b1a33 70%);
+  border: 1px solid rgba(201, 164, 92, 0.22);
+  transform: translate3d(1.4rem, 1.4rem, -60px);
+  box-shadow: 0 40px 80px -30px rgba(5, 13, 28, 0.75);
+}
+
+.goldFrame {
+  border: 1px solid rgba(201, 164, 92, 0.75);
+  transform: translate3d(-0.9rem, -0.9rem, -28px);
+}
+
+.photo {
+  overflow: hidden;
+  background: #0b1a33;
+  transform: translateZ(0);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 30px 60px -24px rgba(5, 13, 28, 0.8),
+    0 12px 24px -12px rgba(5, 13, 28, 0.55);
+}
+
+.about .photo {
+  box-shadow:
+    0 30px 60px -28px rgba(11, 26, 51, 0.55),
+    0 10px 20px -12px rgba(11, 26, 51, 0.35);
+}
+
+.img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+
+/* Restrained light sheen that follows the pointer (subtle "glass" depth). */
+.sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 45% at var(--mx, 50%) var(--my, 30%), rgba(255, 248, 235, 0.16), transparent 70%),
+    linear-gradient(180deg, transparent 55%, rgba(5, 13, 28, 0.38));
+  mix-blend-mode: soft-light;
+}
+
+.corners {
+  inset: -0.55rem;
+  border-radius: 1.5rem;
+  transform: translateZ(34px);
+  pointer-events: none;
+  background:
+    linear-gradient(#c9a45c, #c9a45c) top left / 2.2rem 1px no-repeat,
+    linear-gradient(#c9a45c, #c9a45c) top left / 1px 2.2rem no-repeat,
+    linear-gradient(#c9a45c, #c9a45c) bottom right / 2.2rem 1px no-repeat,
+    linear-gradient(#c9a45c, #c9a45c) bottom right / 1px 2.2rem no-repeat;
+  opacity: 0.9;
+}
+
+.caption {
+  inset: auto auto -1.25rem -1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: 0.85rem;
+  background: rgba(251, 249, 245, 0.92);
+  border: 1px solid rgba(201, 164, 92, 0.45);
+  box-shadow: 0 18px 40px -18px rgba(5, 13, 28, 0.6);
+  transform: translateZ(70px);
+  backdrop-filter: blur(8px);
+}
+
+.captionTitle {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #0b1a33;
+  line-height: 1.1;
+}
+
+.captionDetail {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8a6a2c;
+}
+
+/* Placeholder until Harrison's authentic photograph is supplied. */
+.monogram {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(80% 60% at 30% 20%, rgba(184, 169, 217, 0.22), transparent 60%),
+    radial-gradient(70% 50% at 80% 90%, rgba(201, 164, 92, 0.18), transparent 60%),
+    linear-gradient(160deg, #1d3463, #0b1a33 65%);
+}
+
+.monogram span {
+  font-family: var(--font-display);
+  font-size: clamp(7rem, 16vw, 10rem);
+  font-weight: 500;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(201, 164, 92, 0.85);
+  letter-spacing: -0.02em;
+}
+
+.monogram small {
+  position: absolute;
+  inset: auto 1rem 3rem;
+  font-size: 0.7rem;
+  text-align: center;
+  color: #e6d0a0;
+  border: 1px dashed rgba(201, 164, 92, 0.6);
+  border-radius: 0.5rem;
+  padding: 0.4rem;
+}
+
+@media (max-width: 639px) {
+  .backPlate {
+    transform: translate3d(0.9rem, 0.9rem, -60px);
+  }
+  .goldFrame {
+    transform: translate3d(-0.6rem, -0.6rem, -28px);
+  }
+  .caption {
+    inset: auto auto -1rem -0.6rem;
+  }
+}
