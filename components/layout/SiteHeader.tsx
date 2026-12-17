@@ -1,7 +1,8 @@
 'use client';
 
+import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { navItems, siteConfig } from '@/lib/site-config';
+import { navItems } from '@/lib/site-config';
 import { buttonClass } from '@/components/ui/Button';
 
 type SectionId = (typeof navItems)[number]['id'];
@@ -87,17 +88,16 @@ export function SiteHeader() {
       }`}
     >
       <nav aria-label="Primary" className="container-x flex h-[var(--header-h)] items-center justify-between gap-6">
-        <a href="#home" className="group flex items-center gap-3 text-ivory-50" aria-label={`${siteConfig.name} — back to top`}>
-          <span
-            aria-hidden="true"
-            className="grid size-9 place-items-center rounded-full border border-gold-500/60 font-display text-lg font-semibold text-gold-300 transition-colors group-hover:border-gold-300"
-          >
-            H
-          </span>
-          <span className="leading-tight">
-            <span className="block font-display text-xl font-semibold tracking-wide">{siteConfig.name}</span>
-            <span className="hidden text-[0.65rem] uppercase tracking-[0.24em] text-mist sm:block">Singapore Representation</span>
-          </span>
+        <a href="#home" className="group flex shrink-0 items-center" aria-label="Aro Harrison — back to top">
+          <Image
+            src="/images/aro-harrison-logo.png"
+            alt="Aro Harrison"
+            width={628}
+            height={120}
+            priority
+            sizes="(min-width: 640px) 210px, 168px"
+            className="h-8 w-auto opacity-95 transition-opacity duration-300 group-hover:opacity-100 sm:h-10"
+          />
         </a>
 
         <ul className="hidden items-center gap-1 lg:flex">
