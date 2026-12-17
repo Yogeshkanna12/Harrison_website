@@ -121,12 +121,13 @@ export function SiteHeader() {
         <div className="flex items-center gap-2">
           {/* Wrapper controls visibility: buttonClass() sets inline-flex, which would override `hidden`. */}
           <div className="hidden md:block">
-            <a href="#contact" className={buttonClass('gold', 'whitespace-nowrap px-5 py-2.5')}>
+            <a href="#contact" data-consultation-trigger="" className={buttonClass('gold', 'whitespace-nowrap px-5 py-2.5')}>
               Book a Consultation
             </a>
           </div>
           <button
             ref={toggleRef}
+            data-consultation-focus-fallback=""
             type="button"
             className="grid size-11 place-items-center rounded-full border border-ivory-50/20 text-ivory-50 transition-colors hover:border-gold-400 lg:hidden"
             aria-expanded={open}
@@ -173,7 +174,7 @@ export function SiteHeader() {
           ))}
         </ul>
         <div className="container-x pb-10">
-          <a href="#contact" onClick={() => close(false)} className={buttonClass('gold', 'w-full')}>
+          <a href="#contact" data-consultation-trigger="" onClick={() => close(false)} className={buttonClass('gold', 'w-full')}>
             Book a Consultation
           </a>
         </div>

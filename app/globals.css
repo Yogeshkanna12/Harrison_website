@@ -138,3 +138,23 @@ body {
 .brand-heading:not(.is-ready) .masked-heading__outline {
   visibility: hidden;
 }
+
+/* "Book a Consultation" dialog (components/consultation/ConsultationDialog.tsx). */
+.consultation-dialog::backdrop {
+  background: rgba(10, 10, 10, 0.74);
+  backdrop-filter: blur(6px);
+}
+.consultation-dialog[open] {
+  animation: consultation-in 0.45s var(--ease-premium);
+}
+@keyframes consultation-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .consultation-dialog[open] {
+    animation: none;
+  }
+}

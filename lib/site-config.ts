@@ -36,8 +36,19 @@ export const siteConfig = {
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       : 'http://localhost:3000'),
 
-  /** Public contact email shown on the site (optional). Set NEXT_PUBLIC_CONTACT_EMAIL. */
-  publicEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || null,
+  /**
+   * Direct consultation contacts (supplied by Harrison for publication). Used by the
+   * "Book a Consultation" dialog and the Contact section. Calling or emailing only REQUESTS a
+   * consultation; it is confirmed once Harrison and the client agree the details.
+   */
+  consultation: {
+    phone: { display: '+65 9187 0500', tel: '+6591870500' },
+    email: 'aroharrison2001@gmail.com',
+    emailSubject: 'Consultation Request – Business Representation in Singapore',
+  },
+
+  /** Public contact email shown on the site. NEXT_PUBLIC_CONTACT_EMAIL overrides Harrison's address. */
+  publicEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || ('aroharrison2001@gmail.com' as string | null),
 
   /**
    * External scheduling link (Cal.com, Calendly, Google Appointment Schedules...).

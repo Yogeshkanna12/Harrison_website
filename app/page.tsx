@@ -1,3 +1,4 @@
+import { ConsultationDialog } from '@/components/consultation/ConsultationDialog';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { About } from '@/sections/About';
@@ -20,6 +21,7 @@ export default function HomePage() {
         <Contact />
       </main>
       <SiteFooter />
+      <ConsultationDialog />
     </>
   );
 }

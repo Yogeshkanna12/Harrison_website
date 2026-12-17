@@ -68,7 +68,7 @@ export function Hero() {
             data-reveal
             style={{ ['--reveal-delay' as string]: '240ms' }}
           >
-            <ButtonLink href="#contact" variant="gold" arrow>
+            <ButtonLink href="#contact" data-consultation-trigger="" variant="gold" arrow>
               Book a Consultation
             </ButtonLink>
             <ButtonLink href="#services" variant="ghost-light">

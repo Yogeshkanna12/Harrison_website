@@ -67,6 +67,7 @@ const jsonLd = {
   areaServed: { '@type': 'Country', name: 'Singapore' },
   address: { '@type': 'PostalAddress', addressCountry: 'SG' },
   founder: { '@type': 'Person', name: siteConfig.name },
+  telephone: siteConfig.consultation.phone.tel,
   ...(siteConfig.publicEmail ? { email: siteConfig.publicEmail } : {}),
   ...(siteConfig.linkedinUrl ? { sameAs: [siteConfig.linkedinUrl] } : {}),
 };
