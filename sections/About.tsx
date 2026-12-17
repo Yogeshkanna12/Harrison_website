@@ -27,7 +27,7 @@ export function About() {
       <div className="container-x relative grid items-center gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <div className="order-2 flex justify-center lg:order-1 lg:justify-start" data-reveal>
           <div className="w-[82%] max-w-[26rem] sm:w-[60%] lg:w-full">
-            <PortraitFrame variant="about" caption={{ title: 'During an International Conference', detail: 'Singapore' }} />
+            <PortraitFrame variant="about" caption={{ title: 'Your Local Representative', detail: 'Singapore' }} />
           </div>
         </div>
 
