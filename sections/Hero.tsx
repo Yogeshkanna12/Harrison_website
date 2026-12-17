@@ -1,6 +1,6 @@
 import { HeroGlowCursor } from '@/components/effects/HeroGlowCursor';
 import { HeroPlasma } from '@/components/effects/HeroPlasma';
-import { PortraitFrame } from '@/components/portrait/PortraitFrame';
+import { HeroVideo } from '@/components/effects/HeroVideo';
 import { ButtonLink } from '@/components/ui/Button';
 import { siteConfig } from '@/lib/site-config';
 
@@ -19,15 +19,16 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="relative isolate overflow-hidden bg-obsidian-950 text-ivory-50"
     >
-      <HeroPlasma />
-      {/* Contrast scrim: keeps the headline crisp over the animated background. */}
+      <HeroVideo />
+      <HeroPlasma overlay />
+      {/* Contrast scrim: keeps the headline crisp while leaving the Merlion (right / centre) visible. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(10,10,10,0.92)_0%,rgba(10,10,10,0.72)_42%,rgba(10,10,10,0.15)_80%),linear-gradient(180deg,rgba(10,10,10,0.55)_0%,transparent_22%,transparent_70%,rgba(10,10,10,0.9)_100%)] max-lg:bg-[linear-gradient(180deg,rgba(10,10,10,0.7)_0%,rgba(10,10,10,0.78)_45%,rgba(10,10,10,0.95)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(10,10,10,0.9)_0%,rgba(10,10,10,0.7)_38%,rgba(10,10,10,0.12)_66%,transparent_80%),linear-gradient(180deg,rgba(10,10,10,0.6)_0%,transparent_20%,transparent_68%,rgba(10,10,10,0.92)_100%)] max-lg:bg-[linear-gradient(180deg,rgba(10,10,10,0.55)_0%,rgba(10,10,10,0.62)_40%,rgba(10,10,10,0.8)_70%,rgba(10,10,10,0.96)_100%)]"
       />
       <HeroGlowCursor />
 
-      <div className="container-x relative z-10 grid min-h-[100svh] items-center gap-14 pb-28 pt-[calc(var(--header-h)+3rem)] lg:grid-cols-[1.3fr_0.7fr] lg:gap-10 lg:pb-32">
+      <div className="container-x relative z-10 flex min-h-[100svh] items-center pb-28 pt-[calc(var(--header-h)+3rem)] lg:pb-32">
         <div className="max-w-3xl">
           <p className="eyebrow flex items-center gap-3 text-gold-400" data-reveal>
             <span className="gold-rule" aria-hidden="true" />
@@ -73,17 +74,6 @@ export function Hero() {
             <ButtonLink href="#services" variant="ghost-light">
               Explore Services
             </ButtonLink>
-          </div>
-        </div>
-
-        <div className="flex justify-center lg:justify-end" data-reveal style={{ ['--reveal-delay' as string]: '200ms' }}>
-          <div className="w-[78%] max-w-[23.5rem] sm:w-[60%] lg:w-full">
-            <PortraitFrame
-              variant="hero"
-              priority
-              trackSelector="#home"
-              caption={{ title: 'Harrison', detail: 'Based in Singapore' }}
-            />
           </div>
         </div>
       </div>

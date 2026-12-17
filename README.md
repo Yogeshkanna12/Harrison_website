@@ -35,7 +35,7 @@ All business content lives in **`lib/site-config.ts`**. Fields left as `null` ar
 app/                 layout, page, SEO routes (sitemap, robots, opengraph-image, icon), api/contact
 sections/            Hero, About, Services, HowItWorks, Markets, Contact
 components/
-  reactbits/         Vendored React Bits: Plasma, GlowCursor, ModelViewer, MaskedHeading (+ LICENSE)
+  reactbits/         Vendored React Bits: Plasma, GlowCursor, ModelViewer, MaskedHeading, RippleDistortion (+ LICENSE)
   effects/           Integration wrappers: WebGL detection, fallbacks, touch/reduced-motion gating, lazy loading
   portrait/          CSS-3D layered portrait frame (no WebGL)
   layout/ ui/ contact/ booking/
@@ -46,9 +46,17 @@ public/              models/, textures/, images/
 
 ## React Bits components
 
-Vendored from https://github.com/DavidHDev/react-bits (TS + CSS variants, commit `6d8aba2`). They are licensed under MIT + Commons Clause (see `components/reactbits/LICENSE.md`), which allows use inside a website but not reselling the components themselves. Local changes to the sources are limited to `pointer-events: none` in `Plasma.css`. Everything else is handled in `components/effects/`. Some React-Compiler-oriented lint rules are switched off for that folder only, with the reasons given in `eslint.config.mjs`.
+Vendored from https://github.com/DavidHDev/react-bits (TS + CSS variants; commit `6d8aba2`, RippleDistortion from `19594c3`). They are licensed under MIT + Commons Clause (see `components/reactbits/LICENSE.md`), which allows use inside a website but not reselling the components themselves. Local changes to the sources are limited to `pointer-events: none` in `Plasma.css`, and in `RippleDistortion.tsx` a video-texture option (`videoSrc`), an `onReady` callback and pausing while off-screen (listed in its header). Everything else is handled in `components/effects/`. Some React-Compiler-oriented lint rules are switched off for that folder only, with the reasons given in `eslint.config.mjs`.
 
 `three` is pinned to **0.180.0**, the version React Bits targets. three ≥ 0.183 deprecates `THREE.Clock`, which React Three Fiber 9.8 still uses, so newer versions log a console warning.
+
+## Hero video
+
+The hero shows the Merlion at Marina Bay (`public/videos/`, posters in `public/images/merlion-hero-poster*.webp`), played as the texture of React Bits **RippleDistortion**, so the pointer ripples it like water, with the Plasma light screen-blended on top.
+
+- **Source:** a 4 s, 1280×720 clip supplied for the client. It carries a small ✦ mark at the bottom right, which looks like an AI-generation watermark; it is left as supplied. Confirm the client is happy to use it.
+- **Processing (ffmpeg):** the last 24 frames cross-fade into the first 24 for a seamless 3 s loop; sepia-gold grade to the Obsidian + Warm Gold palette; audio removed. `merlion-hero-1280.mp4` (16:9) is for landscape screens and `merlion-hero-portrait.mp4` (a 406×720 crop centred on the Merlion) for portrait screens.
+- **Behaviour:** the poster paints first; the video only plays with WebGL (plain `<video>` without it), never with reduced motion or data-saver, and pauses while off-screen.
 
 ## Contact form
 

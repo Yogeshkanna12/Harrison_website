@@ -7,24 +7,30 @@ import { useMediaQuery, useWebGLSupport } from '@/lib/client-capabilities';
 const Plasma = dynamic(() => import('@/components/reactbits/Plasma/Plasma'), { ssr: false });
 
 /**
- * Hero background. A static CSS gradient is always painted underneath, so:
+ * Hero light layer. Over the Merlion video (`overlay`) it is screen-blended, so only its warm
+ * gold light shows on the footage. Standalone, a static CSS gradient is painted underneath, so:
  *  - no WebGL2 / context failure → the gradient is the fallback;
  *  - reduced motion → Plasma itself freezes its clock (static frame, no intro);
  *  - small / touch screens → lower internal resolution and DPR 1 for battery & thermals.
  */
-export function HeroPlasma() {
+export function HeroPlasma({ overlay = false }: { overlay?: boolean }) {
   const support = useWebGLSupport();
   const compact = useMediaQuery('(max-width: 767px), (pointer: coarse)');
 
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(60% 55% at 78% 40%, rgba(201,162,75,0.28), transparent 70%), radial-gradient(45% 45% at 60% 85%, rgba(201,162,75,0.16), transparent 70%), linear-gradient(180deg, #0a0a0a 0%, #161412 100%)',
-        }}
-      />
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none absolute inset-0 overflow-hidden ${overlay ? 'opacity-55 mix-blend-screen' : ''}`}
+    >
+      {!overlay && (
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(60% 55% at 78% 40%, rgba(201,162,75,0.28), transparent 70%), radial-gradient(45% 45% at 60% 85%, rgba(201,162,75,0.16), transparent 70%), linear-gradient(180deg, #0a0a0a 0%, #161412 100%)',
+          }}
+        />
+      )}
       {support?.webgl2 && (
         <Plasma
           className="absolute! inset-0"
