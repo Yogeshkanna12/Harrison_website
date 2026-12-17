@@ -45,6 +45,21 @@ export const siteConfig = {
     phone: { display: '+65 9187 0500', tel: '+6591870500' },
     email: 'aroharrison2001@gmail.com',
     emailSubject: 'Consultation Request – Business Representation in Singapore',
+    /** Pre-filled draft. The visitor reviews, completes and sends it themselves; nothing is sent automatically. */
+    emailBody: [
+      'Hello Harrison,',
+      '',
+      'I would like to discuss your business representation and networking services in Singapore.',
+      '',
+      'My Name:',
+      'Company Name:',
+      'Business Email:',
+      'Service Required:',
+      'Business Requirements:',
+      'Preferred Consultation Time:',
+      '',
+      'Thank you.',
+    ].join('\n'),
   },
 
   /** Public contact email shown on the site. NEXT_PUBLIC_CONTACT_EMAIL overrides Harrison's address. */

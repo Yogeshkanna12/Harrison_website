@@ -4,9 +4,13 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { buttonClass } from '@/components/ui/Button';
 import { siteConfig } from '@/lib/site-config';
 
-const { phone, email, emailSubject } = siteConfig.consultation;
+const { phone, email, emailSubject, emailBody } = siteConfig.consultation;
+const enc = encodeURIComponent; // RFC 3986: '@' → %40, '–' → %E2%80%93, line breaks → %0A
 export const CALL_HREF = `tel:${phone.tel}`;
-export const EMAIL_HREF = `mailto:${email}?subject=${encodeURIComponent(emailSubject)}`;
+/** Gmail web compose window (opens in a new tab); the visitor reviews and sends the draft. */
+export const GMAIL_COMPOSE_HREF = `https://mail.google.com/mail/?view=cm&fs=1&to=${enc(email)}&su=${enc(emailSubject)}&body=${enc(emailBody)}`;
+/** Same draft for the visitor's default email app (Outlook, Apple Mail…), offered as a secondary link. */
+export const MAILTO_HREF = `mailto:${email}?subject=${enc(emailSubject)}&body=${enc(emailBody)}`;
 
 const PhoneIcon = ({ className = 'size-6' }: { className?: string }) => (
   <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
@@ -92,6 +96,7 @@ function OptionCard({
   body,
   action,
   copy,
+  footnote,
   headingLevel: H,
 }: {
   icon: ReactNode;
@@ -102,6 +107,7 @@ function OptionCard({
   body: string;
   action: ReactNode;
   copy: ReactNode;
+  footnote?: ReactNode;
   headingLevel: 'h3' | 'h4';
 }) {
   return (
@@ -129,12 +135,13 @@ function OptionCard({
         {action}
         {copy}
       </div>
+      {footnote}
     </article>
   );
 }
 
 /**
- * The two direct ways to request a consultation. Both are plain links (tel:/mailto:), so they work
+ * The two direct ways to request a consultation. Both are plain links (tel: / Gmail compose), so they work
  * without JavaScript; nothing here books, schedules or confirms anything.
  */
 export function ConsultationOptions({ headingLevel = 'h3' }: { headingLevel?: 'h3' | 'h4' }) {
@@ -169,12 +176,29 @@ export function ConsultationOptions({ headingLevel = 'h3' }: { headingLevel?: 'h
         valueClassName="text-[1.35rem] min-[400px]:text-[1.5rem] sm:text-3xl"
         body="Prefer email? Send Harrison your business details, requirements, and objectives. He can follow up regarding your consultation request."
         action={
-          <a href={EMAIL_HREF} className={buttonClass('gold')} aria-label={`Email Harrison at ${email}`}>
+          <a
+            href={GMAIL_COMPOSE_HREF}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={buttonClass('gold')}
+            aria-label={`Email Harrison at ${email} (opens a Gmail draft in a new tab)`}
+          >
             <MailIcon className="size-4" />
             Email Harrison
           </a>
         }
         copy={<CopyButton value={email} label="Copy email" />}
+        footnote={
+          <p className="mt-4 text-xs text-mist">
+            Opens a Gmail draft in a new tab. Not using Gmail?{' '}
+            <a
+              href={MAILTO_HREF}
+              className="font-semibold text-ivory-50 underline decoration-gold-500 underline-offset-4 transition-colors hover:text-gold-300"
+            >
+              Use your email app
+            </a>
+          </p>
+        }
       />
     </div>
   );
