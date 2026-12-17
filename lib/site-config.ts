@@ -50,15 +50,16 @@ export const siteConfig = {
 
   portrait: {
     /**
-     * PLACEHOLDER — Harrison's authentic photograph.
-     * Add the file to /public/images/ (e.g. /public/images/harrison.jpg, portrait ~4:5,
-     * at least 1200px tall) and set `src: '/images/harrison.jpg'`.
-     * Until then an elegant monogram frame is shown instead.
+     * Harrison's approved professional photograph: a 4:5 crop of the supplied studio portrait
+     * (no retouching, colour or shape changes; metadata stripped). The supplied file was
+     * 1024×1024 and already circle-cropped, so this crop is 422×527 px. A larger, uncropped
+     * original would look sharper on high-density screens: replace the file and update the size here.
+     * Set `src` to null to fall back to the monogram frame.
      */
-    src: null as string | null,
-    width: 960,
-    height: 1200,
-    alt: 'Portrait of Harrison, Singapore-based business representative',
+    src: '/images/harrison.jpg' as string | null,
+    width: 422,
+    height: 527,
+    alt: 'Harrison in a light grey suit and navy tie, smiling, in a studio portrait',
   },
 
   about: {
